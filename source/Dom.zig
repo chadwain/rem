@@ -119,7 +119,7 @@ pub fn makeElement(self: *Dom, element_type: ElementType) !*Element {
     const element = try self.allocator.create(Element);
     errdefer self.allocator.destroy(element);
     try self.all_elements.append(self.allocator, element);
-    element.* = Element{ .element_type = element_type, .attributes = .{}, .parent = null, .children = .{} };
+    element.* = Element{ .element_type = element_type, .attributes = .{}, .parent = null, .children = .empty };
     return element;
 }
 

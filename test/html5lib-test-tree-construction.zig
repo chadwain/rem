@@ -191,7 +191,7 @@ fn runTestFile(file_path: []const u8, scripting: bool) !void {
 
     const allocator = std.testing.allocator;
 
-    const contents: []const u8 = try std.fs.cwd().readFileAlloc(allocator, file_path, 1 << 24);
+    const contents: []const u8 = try std.Io.Dir.cwd().readFileAlloc(std.testing.io, file_path, allocator, .limited(1 << 24));
     defer allocator.free(contents);
 
     var tests = contents;
@@ -533,7 +533,7 @@ fn runTest(t: Test, allocator: Allocator, scripting: bool) !void {
             .element_type = e.element_type,
             .parent = null,
             .attributes = .{},
-            .children = .{},
+            .children = .empty,
         };
         var parser = try Parser.initFragment(&result_dom, &context_element, input, allocator, .ignore, scripting, .no_quirks);
         defer parser.deinit();

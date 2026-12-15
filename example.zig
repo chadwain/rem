@@ -6,10 +6,8 @@
 const std = @import("std");
 const rem = @import("rem");
 
-pub fn main() !void {
-    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
-    defer std.debug.assert(gpa.deinit() == .ok);
-    const allocator = gpa.allocator();
+pub fn main(init: std.process.Init) !void {
+    const allocator = init.gpa;
 
     // This is the text that will be read by the parser.
     // Since the parser accepts Unicode codepoints, the text must be decoded before it can be used.
@@ -34,7 +32,7 @@ pub fn main() !void {
 
     // We can now print the resulting Document to the console.
     var buffer: [1024]u8 = undefined;
-    var stdout_writer = std.fs.File.stdout().writer(&buffer);
+    var stdout_writer = std.Io.File.stdout().writer(init.io, &buffer);
     const stdout = &stdout_writer.interface;
     const document = parser.getDocument();
     try rem.util.printDocument(stdout, document, &dom, allocator);

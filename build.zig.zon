@@ -3,11 +3,11 @@
     .version = "0.3.0",
     .dependencies = .{
         .named_character_references = .{
-            .url = "git+https://github.com/squeek502/named-character-references.git#ff84f2ef5199e0a5091d13d44c13f51ac9433e3d",
-            .hash = "named_character_references-0.1.0-dTxagvKDBQBIUZJON6GwaPomhxlrp77NJS_ekr77AFdN",
+            .url = "git+https://github.com/squeek502/named-character-references.git#ba3a9d4c0443d55886ac526417adccfd8d129e20",
+            .hash = "named_character_references-0.2.0-dTxagiyIBQDsp8CM21wyqyOBRoBZelPiLJwYnvp97GFw",
         },
     },
-    .minimum_zig_version = "0.15.1",
+    .minimum_zig_version = "0.17.1",
     .fingerprint = 0x83bde72b9431762b,
     .paths = .{
         "build.zig",
