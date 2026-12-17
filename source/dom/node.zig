@@ -15,7 +15,7 @@ pub const Document = struct {
     doctype: ?*DocumentType = null,
     element: ?*Element = null,
     cdata: ArrayList(*CharacterData) = .empty,
-    cdata_endpoints: [3]Endpoints = .{Endpoints{ .begin = 0, .end = 0 }} ** 3,
+    cdata_endpoints: [3]Endpoints = @splat(Endpoints{ .begin = 0, .end = 0 }),
     cdata_current_endpoint: u2 = 0,
     quirks_mode: QuirksMode = .no_quirks,
 
@@ -66,8 +66,7 @@ pub const DocumentFormatter = struct {
             try node_stack.append(self.allocator, .{ .node = .{ .element = document_element }, .depth = 1 });
         }
 
-        while (node_stack.items.len > 0) {
-            const item = node_stack.pop();
+        while (node_stack.pop()) |item| {
             var len = item.depth;
             while (len > 0) : (len -= 1) {
                 try writer.print("  ", .{});

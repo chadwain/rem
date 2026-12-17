@@ -110,7 +110,7 @@ pub const ErrorHandler = union(OnError) {
         return switch (on_error) {
             .ignore => .ignore,
             .abort => .{ .abort = null },
-            .report => .{ .report = .{} },
+            .report => .{ .report = .empty },
         };
     }
 

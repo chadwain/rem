@@ -115,22 +115,20 @@ test "unicode chars problematic" {
 var may_prog_root: ?std.Progress.Node = null;
 
 fn runTestFile(file_path: []const u8) !void {
-    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
-    defer std.debug.assert(gpa.deinit() == .ok);
-    const gpa_allocator = gpa.allocator();
+    const gpa_allocator = std.testing.allocator;
 
     var arena = std.heap.ArenaAllocator.init(std.heap.page_allocator);
     defer arena.deinit();
     const arena_allocator = arena.allocator();
 
-    const contents = try std.fs.cwd().readFileAlloc(arena_allocator, file_path, std.math.maxInt(usize));
+    const contents = try std.Io.Dir.cwd().readFileAlloc(std.testing.io, file_path, arena_allocator, .limited(16 * 1024 * 1024));
     defer arena_allocator.free(contents);
     var tree = try std.json.parseFromSlice(std.json.Value, arena_allocator, contents, .{});
     defer tree.deinit();
 
     const tests = tree.value.object.get("tests").?.array;
     if (may_prog_root == null) {
-        may_prog_root = Progress.start(.{ .root_name = "", .estimated_total_items = tests.items.len });
+        may_prog_root = Progress.start(std.testing.io, .{ .root_name = "", .estimated_total_items = tests.items.len });
     }
 
     const prog_root = may_prog_root.?;
